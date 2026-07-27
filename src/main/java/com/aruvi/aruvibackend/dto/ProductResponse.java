@@ -1,53 +1,32 @@
 package com.aruvi.aruvibackend.dto;
 
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
 public class ProductResponse {
 
     private Long id;
+
     private String name;
+
+    private String description;
+
     private String category;
-    private Double price;
-    private Integer stockQuantity;
 
-    public ProductResponse() {
-    }
+    private String brand;
 
-    public Long getId() {
-        return id;
-    }
+    private Double mrp;
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    private Double sellingPrice;
 
-    public String getName() {
-        return name;
-    }
+    private Integer stock;
 
-    public void setName(String name) {
-        this.name = name;
-    }
+    private Double weight;
 
-    public String getCategory() {
-        return category;
-    }
+    private String imageUrl;
 
-    public void setCategory(String category) {
-        this.category = category;
-    }
+    private Boolean isActive;
 
-    public Double getPrice() {
-        return price;
-    }
-
-    public void setPrice(Double price) {
-        this.price = price;
-    }
-
-    public Integer getStockQuantity() {
-        return stockQuantity;
-    }
-
-    public void setStockQuantity(Integer stockQuantity) {
-        this.stockQuantity = stockQuantity;
-    }
 }

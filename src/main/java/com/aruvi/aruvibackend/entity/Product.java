@@ -12,12 +12,24 @@ public class Product {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
     private String name;
+
+    private String description;
 
     private String category;
 
-    private Double price;
+    private String brand;
 
-    private Integer stockQuantity;
+    private Double mrp;
+
+    private Double sellingPrice;
+
+    private Integer stock;
+
+    private Double weight;
+
+    private String imageUrl;
+
+    private Boolean isActive;
+
 }

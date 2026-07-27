@@ -1,12 +1,15 @@
 package com.aruvi.aruvibackend.service;
 
 import com.aruvi.aruvibackend.dto.ProductRequest;
+import com.aruvi.aruvibackend.dto.ProductResponse;
 import com.aruvi.aruvibackend.entity.Product;
 import com.aruvi.aruvibackend.exception.ProductNotFoundException;
-import com.aruvi.aruvibackend.repository.ProductRepository;
-import org.springframework.stereotype.Service;
-import com.aruvi.aruvibackend.dto.ProductResponse;
 import com.aruvi.aruvibackend.mapper.ProductMapper;
+import com.aruvi.aruvibackend.repository.ProductRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
@@ -19,6 +22,7 @@ public class ProductService {
         this.productRepository = productRepository;
     }
 
+    // Create Product
     public ProductResponse saveProduct(ProductRequest request) {
 
         Product product = ProductMapper.toEntity(request);
@@ -28,33 +32,64 @@ public class ProductService {
         return ProductMapper.toResponse(savedProduct);
     }
 
-    public List<Product> getAllProducts() {
-        return productRepository.findAll();
+    // Get All Products
+    public Page<Product> getAllProducts(int page,
+                                        int size,
+                                        String sortBy,
+                                        String direction) {
+
+        Sort sort = direction.equalsIgnoreCase("desc")
+                ? Sort.by(sortBy).descending()
+                : Sort.by(sortBy).ascending();
+
+        return productRepository.findAll(PageRequest.of(page, size, sort));
     }
 
+    // Get Product By Id
     public Product getProductById(Long id) {
 
         return productRepository.findById(id)
                 .orElseThrow(() -> new ProductNotFoundException(id));
     }
 
+    // Update Product
     public Product updateProduct(Long id, Product updatedProduct) {
 
-        Product existingProduct = productRepository.findById(id).orElse(null);
-
-        if (existingProduct == null) {
-            return null;
-        }
+        Product existingProduct = productRepository.findById(id)
+                .orElseThrow(() -> new ProductNotFoundException(id));
 
         existingProduct.setName(updatedProduct.getName());
+        existingProduct.setDescription(updatedProduct.getDescription());
         existingProduct.setCategory(updatedProduct.getCategory());
-        existingProduct.setPrice(updatedProduct.getPrice());
-        existingProduct.setStockQuantity(updatedProduct.getStockQuantity());
+        existingProduct.setBrand(updatedProduct.getBrand());
+        existingProduct.setMrp(updatedProduct.getMrp());
+        existingProduct.setSellingPrice(updatedProduct.getSellingPrice());
+        existingProduct.setStock(updatedProduct.getStock());
+        existingProduct.setWeight(updatedProduct.getWeight());
+        existingProduct.setImageUrl(updatedProduct.getImageUrl());
+        existingProduct.setIsActive(updatedProduct.getIsActive());
 
-        return productRepository.save(existingProduct);
+        Product savedProduct = productRepository.save(existingProduct);
+
+        return savedProduct;
     }
 
+    // Delete Product
     public void deleteProduct(Long id) {
-        productRepository.deleteById(id);
+
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new ProductNotFoundException(id));
+
+        productRepository.delete(product);
+    }
+
+    // Search Product
+    public List<Product> searchProducts(String name) {
+        return productRepository.findByNameContainingIgnoreCase(name);
+    }
+
+    // Get Products By Category
+    public List<Product> getProductsByCategory(String category) {
+        return productRepository.findByCategoryIgnoreCase(category);
     }
 }

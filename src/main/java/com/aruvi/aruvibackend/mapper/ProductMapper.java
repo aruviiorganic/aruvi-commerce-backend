@@ -11,9 +11,14 @@ public class ProductMapper {
         Product product = new Product();
 
         product.setName(request.getName());
+        product.setDescription(request.getDescription());
         product.setCategory(request.getCategory());
-        product.setPrice(request.getPrice());
-        product.setStockQuantity(request.getStockQuantity());
+        product.setBrand(request.getBrand());
+        product.setMrp(request.getMrp());
+        product.setSellingPrice(request.getSellingPrice());
+        product.setStock(request.getStock());
+        product.setWeight(request.getWeight());
+        product.setIsActive(true);
 
         return product;
     }
@@ -24,9 +29,15 @@ public class ProductMapper {
 
         response.setId(product.getId());
         response.setName(product.getName());
+        response.setDescription(product.getDescription());
         response.setCategory(product.getCategory());
-        response.setPrice(product.getPrice());
-        response.setStockQuantity(product.getStockQuantity());
+        response.setBrand(product.getBrand());
+        response.setMrp(product.getMrp());
+        response.setSellingPrice(product.getSellingPrice());
+        response.setStock(product.getStock());
+        response.setWeight(product.getWeight());
+        response.setImageUrl(product.getImageUrl());
+        response.setIsActive(product.getIsActive());
 
         return response;
     }
