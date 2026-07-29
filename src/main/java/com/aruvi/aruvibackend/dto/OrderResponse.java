@@ -13,6 +13,8 @@ public class OrderResponse {
 
     private Long orderId;
 
+    private Long paymentId;
+
     private LocalDateTime orderDate;
 
     private OrderStatus status;
@@ -20,5 +22,4 @@ public class OrderResponse {
     private Double totalAmount;
 
     private List<OrderItemResponse> items;
-
 }

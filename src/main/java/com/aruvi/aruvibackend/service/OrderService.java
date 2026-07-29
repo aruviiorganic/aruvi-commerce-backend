@@ -8,6 +8,9 @@ import com.aruvi.aruvibackend.repository.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.aruvi.aruvibackend.entity.Payment;
+import com.aruvi.aruvibackend.enums.PaymentMethod;
+import com.aruvi.aruvibackend.enums.PaymentStatus;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -25,6 +28,7 @@ public class OrderService {
     private final CartItemRepository cartItemRepository;
     private final ProductRepository productRepository;
     private final InventoryService inventoryService;
+    private final PaymentRepository paymentRepository;
 
     public OrderResponse placeOrder(String email) {
 
@@ -40,7 +44,7 @@ public class OrderService {
 
         Order order = new Order();
         order.setUser(user);
-        order.setStatus(OrderStatus.PLACED);
+        order.setStatus(OrderStatus.PENDING_PAYMENT);
         order.setOrderDate(LocalDateTime.now());
 
         List<OrderItem> orderItems = new ArrayList<>();
@@ -63,15 +67,33 @@ public class OrderService {
 
             totalAmount += product.getSellingPrice() * cartItem.getQuantity();
         }
+        order.setOrderItems(orderItems);
 
-        orderRepository.save(order);
+        order.setTotalAmount(totalAmount);
+
+        Order savedOrder = orderRepository.save(order);
+
+        Payment payment = new Payment();
+
+        payment.setOrder(savedOrder);
+
+        payment.setAmount(totalAmount);
+
+        payment.setPaymentMethod(PaymentMethod.RAZORPAY);
+
+        payment.setPaymentStatus(PaymentStatus.PENDING);
+
+        savedOrder.setPayment(payment);
+
+        paymentRepository.save(payment);
+
         cartItemRepository.deleteAll(cart.getCartItems());
 
         cart.getCartItems().clear();
 
         cartRepository.save(cart);
 
-        return OrderMapper.toResponse(order);
+        return OrderMapper.toResponse(savedOrder);
     }
     public List<OrderResponse> getMyOrders(String email) {
 

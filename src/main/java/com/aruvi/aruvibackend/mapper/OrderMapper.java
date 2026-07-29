@@ -10,9 +10,17 @@ public class OrderMapper {
 
         return new OrderResponse(
                 order.getId(),
+
+                order.getPayment() != null
+                        ? order.getPayment().getId()
+                        : null,
+
                 order.getOrderDate(),
+
                 order.getStatus(),
+
                 order.getTotalAmount(),
+
                 order.getOrderItems().stream()
                         .map(item -> new OrderItemResponse(
                                 item.getProduct().getId(),

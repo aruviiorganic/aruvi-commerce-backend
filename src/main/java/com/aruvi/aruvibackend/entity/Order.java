@@ -27,6 +27,8 @@ public class Order {
             orphanRemoval = true)
     private List<OrderItem> orderItems;
 
+    @OneToOne(mappedBy = "order", cascade = CascadeType.ALL)
+    private Payment payment;
 
     private Double totalAmount;
 
