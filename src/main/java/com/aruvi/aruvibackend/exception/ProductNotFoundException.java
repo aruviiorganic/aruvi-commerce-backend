@@ -1,8 +1,14 @@
 package com.aruvi.aruvibackend.exception;
 
-public class ProductNotFoundException extends RuntimeException {
+public class ProductNotFoundException
+        extends ApiException {
 
-    public ProductNotFoundException(Long productId) {
-        super("Product not found with id : " + productId);
+    public ProductNotFoundException(
+            Long id
+    ) {
+
+        super("Product not found : " + id);
+
     }
+
 }

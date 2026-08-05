@@ -4,6 +4,7 @@ import com.aruvi.aruvibackend.dto.OrderItemResponse;
 import com.aruvi.aruvibackend.dto.OrderResponse;
 import com.aruvi.aruvibackend.entity.*;
 import com.aruvi.aruvibackend.enums.OrderStatus;
+import com.aruvi.aruvibackend.inventory.InventoryTransactionType;
 import com.aruvi.aruvibackend.repository.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -133,9 +134,13 @@ public class OrderService {
 
         for (OrderItem item : order.getOrderItems()) {
 
-            inventoryService.restoreStock(
-                    item.getProduct(),
-                    item.getQuantity()
+            Product product = item.getProduct();
+
+            inventoryService.adjustStock(
+                    product.getId(),
+                    -item.getQuantity(),
+                    InventoryTransactionType.SALE,
+                    "Online Order"
             );
         }
 

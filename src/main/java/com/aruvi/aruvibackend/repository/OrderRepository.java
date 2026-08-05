@@ -2,6 +2,7 @@ package com.aruvi.aruvibackend.repository;
 
 import com.aruvi.aruvibackend.entity.Order;
 import com.aruvi.aruvibackend.entity.User;
+import com.aruvi.aruvibackend.enums.OrderStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -14,4 +15,6 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     List<Order> findByUser(User user);
 
     Optional<Order> findByIdAndUser(Long id, User user);
+
+    long countByStatus(OrderStatus status);
 }

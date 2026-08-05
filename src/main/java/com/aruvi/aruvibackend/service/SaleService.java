@@ -13,6 +13,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import com.aruvi.aruvibackend.inventory.InventoryTransactionType;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -25,13 +26,16 @@ public class SaleService {
 
     private final SaleRepository saleRepository;
     private final ProductRepository productRepository;
+    private final InventoryService inventoryService;
 
     public SaleService(
             SaleRepository saleRepository,
-            ProductRepository productRepository
+            ProductRepository productRepository,
+            InventoryService inventoryService
     ) {
         this.saleRepository = saleRepository;
         this.productRepository = productRepository;
+        this.inventoryService = inventoryService;
     }
 
     @Transactional
@@ -77,17 +81,12 @@ public class SaleService {
                 throw new RuntimeException("Selling price must be greater than zero.");
             }
 
-            if (product.getStock() < itemRequest.getQuantity()) {
-                throw new RuntimeException(
-                        "Insufficient stock for " + product.getName()
-                );
-            }
-
-            product.setStock(
-                    product.getStock() - itemRequest.getQuantity()
+            inventoryService.adjustStock(
+                    product.getId(),
+                    -itemRequest.getQuantity(),
+                    InventoryTransactionType.SALE,
+                    "Offline Sale"
             );
-
-            productRepository.save(product);
 
             BigDecimal lineTotal =
                     itemRequest.getSellingPrice().multiply(

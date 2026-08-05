@@ -10,4 +10,9 @@ public interface ProductRepository extends JpaRepository<Product, Long>, PagingA
     List<Product> findByNameContainingIgnoreCase(String name);
     List<Product> findByCategoryIgnoreCase(String category);
 
+    long countByIsActiveTrue();
+
+    long countByStockLessThanEqual(Integer stock);
+
+    long countByStock(Integer stock);
 }

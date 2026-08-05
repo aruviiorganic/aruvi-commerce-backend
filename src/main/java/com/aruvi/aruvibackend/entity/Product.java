@@ -1,8 +1,14 @@
 package com.aruvi.aruvibackend.entity;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 @Entity
 @Table(name = "products")
 @Data
@@ -31,5 +37,9 @@ public class Product {
     private String imageUrl;
 
     private Boolean isActive;
+
+    @Column(nullable = false)
+    @Builder.Default
+    private Integer minimumStock = 20;
 
 }
