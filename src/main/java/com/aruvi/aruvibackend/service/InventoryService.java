@@ -108,6 +108,19 @@ public class InventoryService {
                                 .minimumStock(product.getMinimumStock())
 
                                 .active(product.getIsActive())
+                                .status(
+
+                                        product.getStock() == 0
+
+                                                ? "OUT_OF_STOCK"
+
+                                                : product.getStock() <= product.getMinimumStock()
+
+                                                ? "LOW_STOCK"
+
+                                                : "HEALTHY"
+
+                                )
 
                                 .build()
 
