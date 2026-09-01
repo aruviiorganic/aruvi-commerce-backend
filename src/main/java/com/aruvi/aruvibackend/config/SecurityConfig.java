@@ -86,7 +86,9 @@ public class SecurityConfig {
 
         configuration.setAllowedOrigins(List.of(
                 "http://localhost:5176",
-                "https://shop.aruviorganics.workers.dev"
+                "https://shop.aruviorganics.workers.dev",
+                "https://www.aruviorganic.com",
+                "https://aruviorganic.com"
         ));
 
         configuration.setAllowedMethods(List.of(
