@@ -95,6 +95,7 @@ public class SecurityConfig {
                 "GET",
                 "POST",
                 "PUT",
+                "PATCH",
                 "DELETE",
                 "OPTIONS"
         ));
@@ -103,6 +104,8 @@ public class SecurityConfig {
 
         configuration.setAllowCredentials(true);
 
+        configuration.setMaxAge(3600L);
+
         UrlBasedCorsConfigurationSource source =
                 new UrlBasedCorsConfigurationSource();
 
@@ -110,4 +113,5 @@ public class SecurityConfig {
 
         return source;
     }
+
 }
